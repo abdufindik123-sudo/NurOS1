@@ -1,0 +1,12 @@
+name: NurOS derle
+on: [push, workflow_dispatch]
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash nuros.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nuros-iso
+          path: nuros.iso
